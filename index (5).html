@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dumpling769 - Official Content Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family and a script font for branding -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Define Custom Colors as CSS Variables for Custom Styles */
+        :root {
+            --cherry-pink: #FDD8E8;
+            --dumpling-red: #D43657;
+            --dumpling-dark: #262626;
+        }
+
+        /* Custom font for logo/titles */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+        /* Custom Styles for Snowfall and Background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cherry-pink); 
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Snowfall effect */
+        .snowflake {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh); opacity: 0; }
+            5% { opacity: 0.8; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .logo-font {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dumpling-red); /* Applying custom red */
+            text-shadow: 2px 2px #ff6b81; /* Lighter shadow */
+        }
+
+        .main-content {
+            /* Adjust min-height to accommodate fixed footer */
+            min-height: calc(100vh - 80px); 
+            z-index: 20;
+        }
+
+        /* Custom button style */
+        .styled-button {
+            border: 2px solid var(--dumpling-red);
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--dumpling-red);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .styled-button:hover {
+            background-color: var(--dumpling-red);
+            color: white;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Stylish Footer */
+        .beautiful-copyright {
+            background: linear-gradient(90deg, var(--dumpling-red), #ff6b81);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            font-size: 0.875rem;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 40;
+        }
+
+        /* Custom Modal Box for Cookie Consent */
+        .cookie-modal {
+            z-index: 1000;
+        }
+
+        /* Loading Overlay */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cherry-pink); 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50; 
+            transition: opacity 0.1s ease-out; 
+            opacity: 1; 
+        }
+        
+        .loading-spinner {
+            border-top-color: var(--dumpling-red);
+            border-left-color: var(--dumpling-red);
+        }
+        
+        /* Utility class for hiding visually and functionally */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Emoji Scene Styles */
+        #emoji-scene {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-emoji {
+            position: absolute;
+            animation: floatEffect linear infinite;
+            animation-duration: 8s;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+        
+        /* Animation for all floating elements */
+        @keyframes floatEffect {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+            50% { transform: translate(10px, -10px) scale(1.1); opacity: 1; }
+            100% { transform: translate(0, 0) scale(1); opacity: 0.9; }
+        }
+        
+        /* Distinct style for character emojis */
+        .character-emoji {
+            font-size: 48px; /* Larger size */
+            opacity: 1.0;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+            animation: characterFloat 10s ease-in-out infinite alternate;
+        }
+
+        /* Unique character animation */
+        @keyframes characterFloat {
+            0% { transform: translate(-50px, 0); }
+            100% { transform: translate(50px, 0); }
+        }
+        
+    </style>
+</head>
+<body class="bg-cherry-pink text-gray-800">
+
+    <!-- FULL-SCREEN LOADING OVERLAY -->
+    <div id="loading-overlay" class="absolute inset-0">
+        
+        <!-- NEW EMOJI SCENE CONTAINER -->
+        <div id="emoji-scene" class="absolute inset-0 opacity-70">
+            <!-- Emojis and characters will be dynamically inserted here -->
+        </div>
+
+        <div class="text-center relative z-10 p-4 rounded-xl bg-white/70 backdrop-blur-sm shadow-lg">
+            <!-- Using custom CSS classes for colors -->
+            <h1 class="text-7xl logo-font text-[var(--dumpling-red)] mb-6 animate-pulse">Dumpling769</h1>
+            <div class="loading-spinner w-16 h-16 mx-auto rounded-full border-4 border-white animate-spin"></div>
+            <p class="mt-4 text-xl font-medium text-gray-800">Loading the Dumpling Hub...</p>
+        </div>
+    </div>
+
+    <!-- SNOWFALL EFFECT LAYER -->
+    <div id="snow-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app" class="relative z-20 p-4 main-content flex flex-col items-center pt-16 pb-24">
+        
+        <!-- Sidebar/Fixed Button - Focus on Community -->
+        <div class="fixed top-1/2 left-0 transform -translate-y-1/2 bg-[var(--dumpling-red)] text-white py-3 px-1 rounded-r-lg shadow-lg z-30 cursor-pointer text-sm font-bold" onclick="showPage('connect')">
+            <span class="block transform rotate-90 whitespace-nowrap tracking-wider">
+                JOIN THE CREW
+            </span>
+        </div>
+
+        <!-- PAGE CONTENT (Managed by JavaScript) -->
+        <div id="page-content" class="w-full max-w-lg mx-auto p-6 bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-[var(--dumpling-red)]/50">
+            <!-- Content will be injected here immediately on load -->
+        </div>
+
+    </div>
+
+    <!-- BEAUTIFUL COPYRIGHT FOOTER (Always Visible) -->
+    <footer class="beautiful-copyright">
+        <p class="font-light tracking-wide">
+            © Copyright 2025. Dumpling769. All rights reserved. (Static Version)
+        </p>
+    </footer>
+
+    <!-- COOKIE CONSENT MODAL (Static - uses localStorage) -->
+    <div id="cookie-banner" class="cookie-modal fixed inset-x-0 bottom-[60px] bg-[var(--dumpling-dark)] p-4 shadow-2xl transition-transform duration-500 transform translate-y-0 hidden sm:bottom-16">
+        <div class="max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-between">
+            <p class="text-white text-sm mb-3 sm:mb-0 sm:mr-4">
+                We use cookies to enhance your delicious experience. By accepting, you agree to our policies.
+            </p>
+            <button id="accept-cookies" class="w-full sm:w-auto px-6 py-2 bg-[var(--dumpling-red)] text-white font-bold rounded-full hover:bg-red-700 transition duration-300 shadow-lg">
+                Accept Cookies
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // Use an IIFE for strict scoping to prevent global variable collisions
+        (function() {
+            // --- DATA AND CONSTANTS ---
+            const INTRO_TEXT = `
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Welcome to the official hub of Dumpling769, a digital landscape crafted from creativity, community, and an enduring love for high-quality content. More than just a name, Dumpling769 represents a philosophy: the '769' symbolizes the millions of diverse ways we connect, communicate, and celebrate life's little joys through video storytelling. We are a collective of creators dedicated to producing unique, engaging, and heartfelt content across three core pillars: entertainment, cultural animation, and the art of the charming dumpling.
+                </p>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Our **Entertainment Videos** are the heart of our quick-hit engagement. These are where you'll find spontaneous sketches, hilarious challenges, and the behind-the-scenes chaos that brings our crew closer. We believe in authenticity, and these segments capture the unfiltered fun of our creative process. They are designed to be shareable, relatable, and a perfect dose of digital happiness for your day.
+                </p>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    The **Cartoon and Festival Videos** are our artistic passion projects. Utilizing vibrant animation styles, these videos delve into rich narratives, often coinciding with global festivals and cultural celebrations. This is our way of sharing knowledge and bridging cultural gaps, turning history and tradition into beautiful, easily digestible stories. We meticulously research every frame to ensure accuracy while delivering breathtaking visual experiences. Our festival episodes are particularly popular, offering unique, animated perspectives on holidays from Lunar New Year to Diwali.
+                </p>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Finally, our namesake, the **Dumpling Video** series, focuses on creating charming, festival-themed content. These videos transform the simple dumpling into an animated star, exploring fun, heartwarming stories tied to celebrations and cultural charm, moving away from complex recipes and techniques to focus purely on visual delight and storytelling.
+                </p>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    This New Year, as the gentle snow falls outside, we are filled with renewed hope and excitement for the content journey ahead. The success of Dumpling769 is entirely dependent on our vibrant community—the 'Dumpling Crew.' Your energy and feedback fuel our next ideas. This is why we are introducing the viewer vote: to hand the directorial reins over to you. Whether you crave more quick-witted entertainment, colorful animated specials, or deep dives into festival charm, your vote directly shapes the future direction of our channels.
+                </p>
+                <p class="text-gray-700 mb-6 leading-relaxed">
+                    Thank you for being part of this journey. Explore our pages, cast your vote, and join us across all our social platforms to become an active voice in the Dumpling769 story. We look forward to sharing a year of connection, creativity, and digital deliciousness with you!
+                </p>
+            `;
+
+            const NATURE_EMOJI_ARRAY = ["🌸", "🪴", "🌿", "🌱", "🍀", "☘️", "🍃", "🌳", "🪾", "🌲", "🌴", "🌺", "🌹", "💐", "🍄", "🌻", "🌼", "🪷", "🏞️", "🦚", "🪶", "🦋", "🐠", "🏕️"];
+            const CHARACTER_EMOJI_ARRAY = [
+                { emoji: "🥟", name: "Dumpling" }, 
+                { emoji: "🤹", name: "Liki" },      
+                { emoji: "📚", name: "Sora" },      
+                { emoji: "🌟", name: "Other" }      
+            ];
+            
+            // Static User ID Placeholder
+            const userId = 'GUEST-' + Math.random().toString(36).substring(2, 8).toUpperCase(); 
+
+            // Variables for DOM elements and state
+            let pageContentEl, cookieBannerEl, loadingOverlayEl;
+            let userVote;
+            let cookiesAccepted;
+            let currentPage = 'home';
+            
+
+            // --- GLOBAL UTILITY FUNCTIONS (Exported to Window) ---
+
+            /**
+             * Hides the loading overlay.
+             */
+            function hideLoading() {
+                 const overlay = document.getElementById('loading-overlay');
+                 if (overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => {
+                        overlay.classList.add('hidden'); 
+                        overlay.style.pointerEvents = 'none';
+                    }, 100); 
+                 }
+            }
+
+            /**
+             * Opens external links reliably in a new tab using JavaScript.
+             * Made global for inline HTML onclick.
+             * @param {string} url - The URL to open.
+             */
+            function openExternalLink(url) {
+                window.open(url, '_blank');
+            }
+
+            /**
+             * Handles the submission of the viewer vote form, saving it to localStorage.
+             */
+            function handleVoteSubmit(event) {
+                event.preventDefault();
+                try {
+                    const form = event.target;
+                    const selected = form.querySelector('input[name="video_vote"]:checked');
+
+                    if (selected) {
+                        const voteValue = selected.value;
+                        
+                        // Update local storage and state
+                        localStorage.setItem('dumpling769_vote', voteValue);
+                        userVote = voteValue; 
+
+                        // Re-render the home page to show confirmation
+                        showPage('home');
+                    }
+                } catch (error) {
+                    console.error("Error submitting vote:", error);
+                }
+            }
+
+            /**
+             * Attaches event listeners for dynamic content, like the vote form.
+             */
+            function attachDynamicListeners() {
+                try {
+                    const voteForm = document.getElementById('vote-form');
+                    const cookieBtn = document.getElementById('accept-cookies');
+
+                    // Attach vote form listener if it exists and user hasn't voted
+                    if (voteForm && !userVote) {
+                        voteForm.removeEventListener('submit', handleVoteSubmit); // Prevent duplicates
+                        voteForm.addEventListener('submit', handleVoteSubmit);
+                    }
+                    
+                    // Attach static cookie listener (only if it exists)
+                    if (cookieBtn) {
+                        // Ensure listener is attached only once inside the IIFE initialization
+                    }
+                } catch (error) {
+                    console.error("Error attaching dynamic listeners:", error);
+                }
+            }
+
+            /**
+             * Handles cookie acceptance, setting the flag in localStorage.
+             */
+            function acceptCookies() {
+                try {
+                    // Update local storage and state
+                    localStorage.setItem('dumpling769_cookies', 'true');
+                    cookiesAccepted = true;
+                    
+                    // Hide UI
+                    const banner = document.getElementById('cookie-banner');
+                    if (banner) {
+                        banner.classList.add('hidden');
+                    }
+                } catch (error) {
+                    console.error("Error accepting cookies:", error);
+                }
+            }
+            
+            /**
+             * Checks and manages cookie banner visibility based on local state.
+             */
+            function checkCookieBanner() {
+                const banner = document.getElementById('cookie-banner');
+                if (banner) {
+                    if (cookiesAccepted) {
+                        banner.classList.add('hidden');
+                    } else {
+                        banner.classList.remove('hidden');
+                    }
+                }
+            }
+
+            /**
+             * Simulates multi-page navigation by swapping content.
+             * Made global for inline HTML onclick.
+             * @param {string} pageId - The ID of the page to show.
+             */
+            function showPage(pageId) {
+                try {
+                    // Ensure pageContentEl is defined
+                    if (!pageContentEl) {
+                        pageContentEl = document.getElementById('page-content');
+                    }
+
+                    currentPage = pageId;
+                    const contentGenerator = APP_PAGES[pageId];
+
+                    if (contentGenerator && pageContentEl) {
+                        // Generate and inject content
+                        pageContentEl.innerHTML = contentGenerator(userVote);
+                        
+                        // Attach listeners for newly injected content (like the vote form)
+                        attachDynamicListeners();
+                    }
+                    window.scrollTo(0, 0); // Scroll to top on page change
+                } catch (error) {
+                    console.error("Error showing page:", error);
+                }
+            }
+
+            // --- PAGE DEFINITIONS ---
+            const APP_PAGES = {};
+
+            // NOTE: Using direct Tailwind color classes (e.g., text-red-700) instead of custom variables here for Tailwind consistency.
+
+            APP_PAGES['home'] = (voteResult) => `
+                <h1 class="text-6xl text-center logo-font text-red-700 mb-4 mt-2">Dumpling769</h1>
+                <p class="text-2xl text-center font-extrabold text-gray-800 mb-8 p-2 border-b-2 border-red-300">
+                    🎉 Happy New Year! Wishing the Dumpling Crew a prosperous year! 🥳
+                </p>
+
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">
+                    Vote Us: Which Video Do You Want More Of?
+                </h2>
+                
+                ${voteResult ? 
+                    `<div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded-lg mb-6 shadow-md">
+                        <p class="font-bold">Thank You for Voting!</p>
+                        <p>Your vote for **${voteResult}** has been recorded locally.</p>
+                        <p class="text-xs mt-2">Static Guest ID: ${userId}</p>
+                    </div>` 
+                    : 
+                    `<form id="vote-form" class="space-y-4">
+                        <label class="flex items-center styled-button p-3 rounded-xl cursor-pointer hover:shadow-lg transition duration-200">
+                            <input type="radio" name="video_vote" value="1. Entertainment video" class="form-radio h-5 w-5 text-red-700 mr-3" required>
+                            <span class="text-lg font-medium">1. Entertainment video</span>
+                        </label>
+                        <label class="flex items-center styled-button p-3 rounded-xl cursor-pointer hover:shadow-lg transition duration-200">
+                            <input type="radio" name="video_vote" value="2. Cartoon video and festival video" class="form-radio h-5 w-5 text-red-700 mr-3">
+                            <span class="text-lg font-medium">2. Cartoon video and festival video</span>
+                        </label>
+                        <label class="flex items-center styled-button p-3 rounded-xl cursor-pointer hover:shadow-lg transition duration-200">
+                            <input type="radio" name="video_vote" value="4. All of the above" class="form-radio h-5 w-5 text-red-700 mr-3">
+                            <span class="text-lg font-medium">4. All of the above! (Keep everything coming)</span>
+                        </label>
+                        <button type="submit" class="w-full styled-button p-4 text-xl font-semibold rounded-full bg-[var(--dumpling-red)] text-white hover:bg-red-700 mt-6">
+                            SUBMIT VOTE
+                        </button>
+                        <p class="text-xs text-center mt-3 text-gray-500">Static Guest ID: ${userId}</p>
+                    </form>`
+                }
+
+                <!-- Dynamic Navigation Buttons -->
+                <div class="space-y-3 mt-8 pt-4 border-t border-red-300/20">
+                    <button class="w-full styled-button p-3 text-lg font-semibold rounded-xl" onclick="showPage('intro')">
+                        READ OUR FULL INTRODUCTION &rarr;
+                    </button>
+                    <button class="w-full styled-button p-3 text-lg font-semibold rounded-xl" onclick="showPage('connect')">
+                        CONNECT WITH US (Socials) &rarr;
+                    </button>
+                    <button class="w-full styled-button p-3 text-lg font-semibold rounded-xl" onclick="showPage('characters')">
+                        MEET THE AI CHARACTERS &rarr;
+                    </button>
+                </div>
+            `;
+
+            APP_PAGES['intro'] = () => `
+                <h2 class="text-4xl logo-font text-red-700 mb-6 border-b pb-2">Our Story: Dumpling769</h2>
+                <div class="text-base text-gray-700 max-h-[70vh] overflow-y-auto pr-2">
+                    ${INTRO_TEXT}
+                </div>
+                <button class="w-full styled-button p-3 text-md font-semibold rounded-xl mt-6" onclick="showPage('home')">
+                    &larr; Back to Home & Vote
+                </button>
+            `;
+
+            APP_PAGES['connect'] = () => `
+                <h2 class="text-4xl logo-font text-red-700 mb-6 border-b pb-2">Connect With The Crew</h2>
+                <p class="text-center text-gray-700 mb-6">Find all our content and join the conversation across every platform.</p>
+                
+                <div class="space-y-4">
+                    <!-- Instagram Link: Same Handle, Different Link -->
+                    <div onclick="openExternalLink('https://www.instagram.com/dumpling769')" class="cursor-pointer flex items-center justify-between styled-button p-4 rounded-xl hover:shadow-xl transition">
+                        <span class="font-bold text-xl flex items-center">
+                            <svg class="h-6 w-6 mr-3 text-pink-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.777 1.637 4.938 4.938.058 1.265.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.161 3.3-.474 4.195-1.928 5.649-1.454 1.453-2.349 1.766-5.649 1.927-1.264.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.777-1.637-4.938-4.938-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.161-3.3 1.65-4.778 4.938-4.938 1.265-.058 1.645-.07 4.85-.07zm0 18.028c3.085 0 3.42.012 4.634.067 2.656.12 3.634 1.002 3.785 3.785.055 1.213.067 1.548.067 4.634s-.012 3.42-.067 4.634c-.151 2.782-1.129 3.76-3.785 3.911-1.214.055-1.548.067-4.634.067s-3.42-.012-4.634-.067c-2.656-.151-3.634-1.129-3.785-3.911-.055-1.213-.067-1.548-.067-4.634s.012-3.42.067-4.634c.151-2.782 1.129-3.76 3.785-3.911 1.214-.055 1.548-.067 4.634-.067zm0 6.55A6.55 6.55 0 1 0 12 18.55a6.55 6.55 0 0 0 0-13.1zm0 10.65A4.1 4.1 0 1 1 12 10.1A4.1 4.1 0 0 1 12 14.2zm6.65-8.7A1.5 1.5 0 1 0 18.2 6.55a1.5 1.5 0 0 0 0 3zm-6.65 0z"/></svg>
+                            Instagram: @dumpling769
+                        </span>
+                        <span class="text-red-700 font-semibold">Open &rarr;</span>
+                    </div>
+                    <!-- YouTube Link: Same Handle, Different Link -->
+                    <div onclick="openExternalLink('https://youtube.com/@dumpling769')" class="cursor-pointer flex items-center justify-between styled-button p-4 rounded-xl hover:shadow-xl transition">
+                        <span class="font-bold text-xl flex items-center">
+                            <svg class="h-6 w-6 mr-3 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c6.627 0 12 5.373 12 12s-5.373 12-12 12S0 18.627 0 12 5.373 0 12 0zm5.66 9.897s-.273-1.92-.988-2.636c-.958-.958-2.022-1.007-2.668-1.037C9.722 5.09 6.22 5 6.22 5S5 5.12 5 6.582V17.42c0 1.353 1.22 1.48 1.22 1.48s3.502.09 5.784.032c.646-.03 1.71-.08 2.668-1.037.715-.716.988-2.636.988-2.636s.273-1.875.273-3.627-.273-3.627-.273-3.627zM10.12 14.33V9.67L14.77 12l-4.65 2.33z"/></svg>
+                            YouTube: @dumpling769
+                        </span>
+                        <span class="text-red-700 font-semibold">Open &rarr;</span>
+                    </div>
+                    <!-- Threads Link: Same Handle, Different Link -->
+                    <div onclick="openExternalLink('https://www.threads.net/@dumpling769')" class="cursor-pointer flex items-center justify-between styled-button p-4 rounded-xl hover:shadow-xl transition">
+                        <span class="font-bold text-xl flex items-center">
+                            <span class="mr-3 text-gray-800 text-2xl font-mono">T</span>
+                            Threads: @dumpling769
+                        </span>
+                        <span class="text-red-700 font-semibold">Open &rarr;</span>
+                    </div>
+                    <!-- Twitter/X Link: Same Handle, Different Link -->
+                    <div onclick="openExternalLink('https://x.com/dumpling769')" class="cursor-pointer flex items-center justify-between styled-button p-4 rounded-xl hover:shadow-xl transition">
+                        <span class="font-bold text-xl flex items-center">
+                            <svg class="h-6 w-6 mr-3 text-blue-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.261 8.24 11.239H15.3l-5.467-7.442L4.01 22H0l7.802-11.237L0 2.25h4.894l4.577 6.205 5.913-6.757zM17.848 19.4H19.6L7.128 4.63H5.116z"/></svg>
+                            Twitter/X: @dumpling769
+                        </span>
+                        <span class="text-red-700 font-semibold">Open &rarr;</span>
+                    </div>
+                </div>
+
+                <button class="w-full styled-button p-3 text-md font-semibold rounded-xl mt-6" onclick="showPage('home')">
+                    &larr; Back to Home & Vote
+                </button>
+            `;
+
+            APP_PAGES['characters'] = () => `
+                <h2 class="text-4xl logo-font text-red-700 mb-6 border-b pb-2">Meet the Dumpling Crew AI Characters</h2>
+                <p class="text-center text-gray-700 mb-6">These characters were created using generative AI and are integral to our cartoon and festival videos.</p>
+                
+                <div class="space-y-8 max-h-[70vh] overflow-y-auto pr-2">
+                    <!-- Dumpling (The Mascot) -->
+                    <div class="p-4 rounded-xl shadow-lg bg-red-100/50">
+                        <img src="https://placehold.co/400x250/D43657/ffffff?text=Dumpling+The+Mascot" alt="Dumpling Character" class="w-full h-auto rounded-lg mb-3 border-2 border-red-700/50" onerror="this.onerror=null;this.src='https://placehold.co/400x250/D43657/ffffff?text=Dumpling+Character';">
+                        <h3 class="text-2xl font-bold text-gray-800">Dumpling 🥟</h3>
+                        <p class="text-gray-700">The heart of the crew! Dumpling (🥟) is cheerful, round, and embodies the spirit of comfort and global cuisine. They often lead the cultural exploration videos with boundless energy.</p>
+                    </div>
+
+                    <!-- Liki -->
+                    <div class="p-4 rounded-xl shadow-lg bg-red-100/50">
+                        <img src="https://placehold.co/400x250/262626/ffffff?text=Liki+The+Explorer" alt="Liki Character" class="w-full h-auto rounded-lg mb-3 border-2 border-red-700/50" onerror="this.onerror=null;this.src='https://placehold.co/400x250/262626/ffffff?text=Liki+Character';">
+                        <h3 class="text-2xl font-bold text-gray-800">Liki 🤹</h3>
+                        <p class="text-gray-700">The quick-witted, agile character who stars in the Entertainment Videos. Liki (🤹) loves challenges, practical jokes, and is often the source of the crew's spontaneous humor. Liki's design reflects speed and mischief.</p>
+                    </div>
+
+                    <!-- Sora -->
+                    <div class="p-4 rounded-xl shadow-lg bg-red-100/50">
+                        <img src="https://placehold.co/400x250/4B0082/ffffff?text=Sora+The+Historian" alt="Sora Character" class="w-full h-auto rounded-lg mb-3 border-2 border-red-700/50" onerror="this.onerror=null;this.src='https://placehold.co/400x250/4B0082/ffffff?text=Sora+Character';">
+                        <h3 class="text-2xl font-bold text-gray-800">Sora 📚</h3>
+                        <p class="text-gray-700">Sora is the intellectual of the group, specializing in history and global festivals featured in the Cartoon Videos. Sora (📚)’s calm demeanor and deep knowledge provide the educational grounding for the animated series.</p>
+                    </div>
+
+                    <!-- Other Crew Member (Generic Placeholder) -->
+                    <div class="p-4 rounded-xl shadow-lg bg-red-100/50">
+                        <img src="https://placehold.co/400x250/ff6b81/ffffff?text=The+Next+Character" alt="Other Character" class="w-full h-auto rounded-lg mb-3 border-2 border-red-700/50" onerror="this.onerror=null;this.src='https://placehold.co/400x250/ff6b81/ffffff?text=The+Next+Character';">
+                        <h3 class="text-2xl font-bold text-gray-800">Other Crew Member 🌟</h3>
+                        <p class="text-gray-700">The community-voted wildcard! This character (🌟) changes based on the trending topic and viewer feedback, keeping the content dynamic and fresh.</p>
+                    </div>
+                </div>
+
+                <button class="w-full styled-button p-3 text-md font-semibold rounded-xl mt-6" onclick="showPage('home')">
+                    &larr; Back to Home & Vote
+                </button>
+            `;
+
+
+            // --- HELPER FUNCTIONS FOR INITIALIZATION ---
+
+            /**
+             * Generates and animates the snowfall effect.
+             */
+            function initializeSnowfall() {
+                const container = document.getElementById('snow-container');
+                if (!container) return;
+                const numberOfFlakes = 60;
+
+                for (let i = 0; i < numberOfFlakes; i++) {
+                    const flake = document.createElement('div');
+                    flake.classList.add('snowflake');
+
+                    const size = Math.random() * 4 + 4;
+                    const duration = Math.random() * 12 + 10;
+                    const delay = Math.random() * -22;
+
+                    flake.style.width = `${size}px`;
+                    flake.style.height = `${size}px`;
+                    flake.style.left = `${Math.random() * 100}vw`;
+                    flake.style.animationDuration = `${duration}s`;
+                    flake.style.animationDelay = `${delay}s`;
+
+                    container.appendChild(flake);
+                }
+            }
+            
+            /**
+             * Initializes the loading screen emoji scene with characters.
+             */
+            function initializeEmojiScene() {
+                const emojiSceneEl = document.getElementById('emoji-scene');
+                if (!emojiSceneEl) return;
+                
+                let content = '';
+                
+                // 1. Generate Nature Emojis
+                for (let i = 0; i < 50; i++) {
+                    const emoji = NATURE_EMOJI_ARRAY[Math.floor(Math.random() * NATURE_EMOJI_ARRAY.length)];
+                    const size = Math.random() * 20 + 20; 
+                    const left = Math.random() * 100;
+                    const top = Math.random() * 100;
+                    const delay = Math.random() * 5; 
+                    const duration = Math.random() * 6 + 6; 
+
+                    content += `<span class="floating-emoji" style="
+                        font-size: ${size}px; 
+                        left: ${left}vw; 
+                        top: ${top}vh; 
+                        animation-delay: ${delay}s;
+                        animation-duration: ${duration}s;
+                    ">${emoji}</span>`;
+                }
+
+                // 2. Generate Character Emojis
+                CHARACTER_EMOJI_ARRAY.forEach((char, index) => {
+                    const left = 10 + (index * 20); 
+                    const top = 30 + (Math.random() * 30); 
+
+                    content += `<span class="floating-emoji character-emoji" style="
+                        left: ${left}vw; 
+                        top: ${top}vh; 
+                        animation-delay: ${index * 1.5}s; 
+                    ">${char.emoji}</span>`;
+                });
+
+
+                emojiSceneEl.innerHTML = content;
+            }
+
+            // --- MAIN INITIALIZATION BLOCK ---
+
+            window.onload = function() {
+                try {
+                    // Initialize global state from local storage
+                    userVote = localStorage.getItem('dumpling769_vote');
+                    cookiesAccepted = localStorage.getItem('dumpling769_cookies') === 'true';
+
+                    // Assign DOM elements safely inside onload
+                    pageContentEl = document.getElementById('page-content');
+                    cookieBannerEl = document.getElementById('cookie-banner');
+                    loadingOverlayEl = document.getElementById('loading-overlay');
+                    
+                    // 1. Initialize background effects and loading content
+                    initializeSnowfall();
+                    initializeEmojiScene(); 
+                    
+                    // 2. Initial Page Render (Show Home immediately)
+                    showPage('home'); 
+                    
+                    // 3. Hide loading overlay
+                    hideLoading();
+                    
+                    // 4. Check and display cookie banner if needed
+                    checkCookieBanner();
+
+                    // 5. Attach cookie acceptance listener once
+                    const cookieBtn = document.getElementById('accept-cookies');
+                    if (cookieBtn) {
+                        cookieBtn.addEventListener('click', acceptCookies);
+                    }
+
+
+                } catch (error) {
+                    console.error("Critical Initialization Error (IIFE):", error);
+                    
+                    // ESSENTIAL FALLBACK: Ensure the loading screen is hidden even if setup fails
+                    hideLoading(); 
+                    
+                    // Render a fallback page if possible
+                    const fallbackContent = document.getElementById('page-content');
+                    if (fallbackContent) {
+                        fallbackContent.innerHTML = `<h2 class="text-4xl text-red-600">ERROR LOADING CONTENT</h2><p>The application encountered an error. This might be a platform timing issue. Please wait a moment or try refreshing the page. Error details: ${error.message}</p>`;
+                    }
+                }
+            };
+            
+            // EXPORT FUNCTIONS TO GLOBAL SCOPE for HTML onclick attributes
+            window.showPage = showPage;
+            window.openExternalLink = openExternalLink;
+
+        })(); // End of IIFE
+    </script>
+</body>
+</html>
+
